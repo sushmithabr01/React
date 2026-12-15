@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Route Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Route Planner</h1>
+
+    <form id="routeForm" class="form">
+      <div class="field-row">
+        <input id="source" placeholder="Source location" required />
+        <input id="destination" placeholder="Destination location" required />
+      </div>
+      <div class="field-row">
+        <label>Alternatives
+          <select id="alternatives">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+          </select>
+        </label>
+        <button type="submit" class="btn">Analyze Routes</button>
+      </div>
+    </form>
+
+    <div class="controls">
+      <label>Sort by:
+        <select id="sortBy">
+          <option value="overall">Recommended</option>
+          <option value="time">Fastest</option>
+          <option value="safety">Safest</option>
+          <option value="fuel">Fuel Efficient</option>
+        </select>
+      </label>
+      <div class="export-controls">
+        <button id="exportJSON" class="btn small">Export All JSON</button>
+        <button id="exportCSV" class="btn small">Export All CSV</button>
+        <button id="copyAll" class="btn small">Copy All</button>
+      </div>
+      <div class="preset-controls">
+        <label>Export Preset
+          <select id="presetSelect">
+            <option value="json">Full JSON</option>
+            <option value="csv">Summary CSV</option>
+          </select>
+        </label>
+        <button id="savePreset" class="btn small">Save Preset</button>
+        <button id="exportPresetAll" class="btn small">Export Preset (All)</button>
+        <button id="exportPresetFavorites" class="btn small">Export Preset (Favorites)</button>
+      </div>
+    </div>
+
+    <div id="results" class="results"></div>
+    <h2 style="margin-top:18px">Favorites</h2>
+    <div id="favorites" class="results"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
